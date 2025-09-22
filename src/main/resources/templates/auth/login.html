@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body{font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#f9fafb}
+        .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;min-width:320px}
+        label{display:block;margin:8px 0 4px}
+        input{width:100%;padding:8px;border:1px solid #e5e7eb;border-radius:8px}
+        button{margin-top:12px;width:100%;padding:10px;border:none;border-radius:8px;background:#2563eb;color:#fff}
+        .error{color:#b91c1c;margin-bottom:8px}
+        .msg{color:#065f46;margin-bottom:8px}
+    </style>
+</head>
+<body>
+<form class="card" th:action="@{/login}" method="post">
+    <h2>Đăng nhập</h2>
+    <div class="error" th:if="${param.error}">Sai tài khoản hoặc mật khẩu.</div>
+    <div class="msg" th:if="${param.logout}">Bạn đã đăng xuất.</div>
+    <label>Tài khoản</label>
+    <input type="text" name="username" required>
+    <label>Mật khẩu</label>
+    <input type="password" name="password" required>
+    <button type="submit">Đăng nhập</button>
+</form>
+</body>
+</html>
+
+

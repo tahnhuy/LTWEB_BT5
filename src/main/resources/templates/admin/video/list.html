@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Videos</title>
+    <style>body{font-family:system-ui;margin:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #e5e7eb;padding:8px}</style>
+</head>
+<body>
+<h1>Videos</h1>
+
+<form method="get" th:action="@{/admin/videos}">
+    <input type="text" name="q" placeholder="Search..." th:value="${q}">
+    <button type="submit">Search</button>
+    <a th:href="@{/admin/videos/new}">New</a>
+    <a th:href="@{/admin/categories}">Categories</a>
+    <a th:href="@{/admin/users}">Users</a>
+    <a th:href="@{/logout}">Logout</a>
+</form>
+
+<table>
+    <thead>
+    <tr><th>ID</th><th>Title</th><th>Category</th><th>User</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="v : ${videos.content}">
+        <td th:text="${v.id}"></td>
+        <td th:text="${v.title}"></td>
+        <td th:text="${v.category != null ? v.category.name : ''}"></td>
+        <td th:text="${v.user != null ? v.user.username : ''}"></td>
+        <td>
+            <a th:href="@{'/admin/videos/' + ${v.id} + '/edit'}">Edit</a>
+            <form th:action="@{'/admin/videos/' + ${v.id} + '/delete'}" method="post" style="display:inline;">
+                <button type="submit" onclick="return confirm('Delete?')">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+    </table>
+
+<div>
+    <span th:text="${videos.number + 1}"></span>/<span th:text="${videos.totalPages}"></span>
+    <a th:if="${!videos.first}" th:href="@{/admin/videos(page=${videos.number - 1}, q=${q})}">Prev</a>
+    <a th:if="${!videos.last}" th:href="@{/admin/videos(page=${videos.number + 1}, q=${q})}">Next</a>
+</div>
+
+</body>
+</html>
+
+
